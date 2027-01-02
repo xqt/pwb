@@ -111,9 +111,10 @@ jobs:
           HTTPS_PROXY: socks5h://127.0.0.1:1080
           ALL_PROXY: socks5h://127.0.0.1:1080
           NO_PROXY: ""
+          PYWIKIBOT_TEST_MODULES: archivebot_tests
         run: |
           python pwb.py version
-          coverage run -m pytest --no-xvfb -v tests/archivebot_tests.py
+          python -m unittest -vv
       - name: Close WMCS SOCKS tunnel
         if: always()
         shell: bash
